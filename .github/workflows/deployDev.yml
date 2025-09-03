@@ -1,0 +1,15 @@
+# .github/workflows/deployDev.yml
+name: Deploy-Dev (self-hosted)
+
+on:
+  push:
+    branches: [ "develop" ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: [ self-hosted, Linux, ARM64, dev ]
+    steps:
+      - name: Run deploy
+        run: |
+          BRANCH_OVERRIDE="${{ github.ref_name }}" bash ~/deploy.sh

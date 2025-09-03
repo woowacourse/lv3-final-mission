@@ -1,0 +1,59 @@
+# =========================
+# IntelliJ / JetBrains IDE
+# =========================
+.idea/
+*.iml
+*.ipr
+*.iws
+shelf/
+workspace.xml
+
+# VSCode
+.vscode/
+
+# =========================
+# Gradle
+# =========================
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+
+# =========================
+# Logs
+# =========================
+*.log
+
+# =========================
+# OS / System Files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# JAR/WAR/EAR
+# =========================
+*.jar
+*.war
+*.ear
+
+# =========================
+# Spring Specific
+# =========================
+out/
+
+# =========================
+# HTTP Client Requests
+# =========================
+httpRequests/
+
+# =========================
+# Data Sources (IntelliJ)
+# =========================
+dataSources/
+dataSources.local.xml
+
+# =========================
+# Maven (if any legacy usage)
+# =========================
+mavenHomeManager.xml

@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  backend:
+    image: pickeat/pickeat:release
+    restart: always
+    ports:
+      - "80:8080"
+    environment:
+      SPRING_ACTIVE_PROFILE: prod
+    networks:
+      - app-tier
+
+networks:
+  app-tier:
+    driver: bridge

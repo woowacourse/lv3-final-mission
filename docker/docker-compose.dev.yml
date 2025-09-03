@@ -1,0 +1,34 @@
+version: '3.8'
+services:
+  backend:
+    image: pickeat/pickeat:latest
+    restart: always
+    ports:
+      - "80:8080"
+    environment:
+      SPRING_ACTIVE_PROFILE: dev
+    networks:
+      - app-tier
+
+  mysqldb:
+    image: mysql:latest
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: 3_final_db
+      MYSQL_USER: final
+      MYSQL_PASSWORD: final
+    ports:
+      - '3306:3306'
+    restart: always
+    volumes:
+      - 'mysqldb-data:/var/lib/mysql'
+    networks:
+      - app-tier
+
+volumes:
+  mysqldb-data:
+    driver: local
+
+networks:
+  app-tier:
+    driver: bridge

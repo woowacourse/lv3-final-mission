@@ -9,6 +9,9 @@ jobs:
     runs-on: ubuntu-24.04
     environment: dev
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
       - name: Generate short SHA
         id: meta
         run: echo "short_sha=$(echo ${{ github.sha }} | cut -c1-7)" >> $GITHUB_OUTPUT
@@ -44,6 +47,9 @@ jobs:
     runs-on: [ self-hosted, dev ]
     environment: dev
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
       - name: Copy Docker Compose
         run: |
           sudo cp ./docker/docker-compose.dev.yml /home/ubuntu/docker/docker-compose.yml

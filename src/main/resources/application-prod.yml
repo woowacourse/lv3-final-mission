@@ -1,0 +1,37 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${db.dev.host}:${db.dev.port}/${db.dev.name}?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+    username: ${db.dev.username}
+    password: ${db.dev.password}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+security:
+  jwt:
+    token:
+      secret-key: ${jwt.local.secret-key}
+      expire-duration: ${jwt.local.expire-duration}
+
+management:
+  metrics:
+    enable:
+      system.cpu.usage: true
+      jvm.memory.used: true
+      jvm.memory.max: true
+      http.server.requests: true
+      tomcat.threads: true
+      app.health.status: true
+      executor: true
+      hikaricp.connections.active: true
+      hikaricp.connections.pending: true
+      hikaricp.connections.max: true
+      hikaricp.connections.timeout: true
+      logback.events: true
+  cloudwatch:
+    metrics:
+      export:
+        enabled: true
+        step: 1m
+        namespace: EC2/monster-api

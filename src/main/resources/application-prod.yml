@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${database.prod.url}
+    username: ${database.prod.username}
+    password: ${database.prod.password}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+  config:
+    activate:
+      on-profile: prod
+    import:
+      - submodule/infrastructure/database.yml
